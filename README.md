@@ -2,6 +2,8 @@
 
 A Flask application for keeping a private, per-account list of TV shows, watch statuses, ratings, upcoming release dates, and season notes. It uses SQLite by default and includes a lightweight, local recommendation and season-update feature that does not require an external AI service or API key.
 
+ULR - https://tv-show-tracker-771102633304.us-central1.run.app
+
 ## Features
 
 - Register, log in with a username or email, and log out.
