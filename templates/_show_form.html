@@ -1,0 +1,42 @@
+<form method="post" action="{{ form_action }}">
+  <div class="mb-3">
+    <label class="form-label" for="title">Show title</label>
+    <input class="form-control" id="title" name="title" type="text" maxlength="200" required
+           value="{{ form_data.get('title', '') }}">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="status">Status</label>
+    <select class="form-select" id="status" name="status" required>
+      <option value="">Choose a status</option>
+      {% for status in statuses %}
+        <option value="{{ status }}" {% if form_data.get('status') == status %}selected{% endif %}>{{ status }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="next_release">Next release date (optional)</label>
+    <input class="form-control" id="next_release" name="next_release" type="date"
+           value="{{ form_data.get('next_release', '') }}">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="season_notes">Season notes (optional)</label>
+    <textarea class="form-control" id="season_notes" name="season_notes" rows="3"
+              placeholder="Renewal news, season number, or anything you want to remember">{{ form_data.get('season_notes', '') }}</textarea>
+  </div>
+
+  <div class="mb-4">
+    <label class="form-label" for="rating">Rating (optional)</label>
+    <select class="form-select" id="rating" name="rating">
+      <option value="">No rating</option>
+      {% for rating in range(1, 6) %}
+        <option value="{{ rating }}" {% if form_data.get('rating') == rating|string %}selected{% endif %}>{{ rating }} / 5</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <button class="btn btn-primary" type="submit">{{ submit_label }}</button>
+  <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Cancel</a>
+</form>

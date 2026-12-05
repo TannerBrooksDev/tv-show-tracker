@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Log in | TV Show Tracker{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-5">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4 p-md-5">
+          <h1 class="h2 mb-2">Welcome back</h1>
+          <p class="text-secondary mb-4">Log in to see your personal show tracker.</p>
+          <form method="post" action="{{ url_for('login') }}">
+            <div class="mb-3">
+              <label class="form-label" for="identity">Username or email</label>
+              <input class="form-control" id="identity" name="identity" type="text" autocomplete="username" required
+                     value="{{ form_data.get('identity', '') }}">
+            </div>
+            <div class="mb-4">
+              <label class="form-label" for="password">Password</label>
+              <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required>
+            </div>
+            <button class="btn btn-primary w-100" type="submit">Log in</button>
+          </form>
+          <p class="text-secondary mt-4 mb-0 text-center">New here? <a href="{{ url_for('register') }}">Create an account</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
