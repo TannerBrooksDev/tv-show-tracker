@@ -35,6 +35,14 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Validate Cloud Run secret
+        env:
+          FLASK_SECRET_KEY: ${{ secrets.FLASK_SECRET_KEY }}
+        run: |
+          if [ -z "$FLASK_SECRET_KEY" ]; then
+            echo "::error::Set the FLASK_SECRET_KEY GitHub Actions secret before deploying."
+            exit 1
+          fi
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v2
         with:
@@ -42,7 +50,8 @@ jobs:
       - name: Deploy to Cloud Run
         uses: google-github-actions/deploy-cloudrun@v2
         with:
-          service: ${{ vars.GCP_CLOUD_RUN_SERVICE }}
+          # Set CLOUD_RUN_SERVICE to override the default existing service name.
+          service: ${{ vars.CLOUD_RUN_SERVICE || 'tv-show-tracker' }}
           project_id: ${{ vars.GCP_PROJECT_ID }}
           region: ${{ vars.GCP_REGION }}
           source: .

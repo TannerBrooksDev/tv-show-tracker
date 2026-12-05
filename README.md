@@ -65,9 +65,9 @@ Configure these repository settings before enabling deployment:
 
 - `GCP_PROJECT_ID`: Google Cloud project ID.
 - `GCP_REGION`: Cloud Run region.
-- `GCP_CLOUD_RUN_SERVICE`: the name of the existing Cloud Run service to update.
+- `CLOUD_RUN_SERVICE`: the name of the existing Cloud Run service to update. If unset, the workflow uses `tv-show-tracker`.
 
-The deploy job passes `GCP_PROJECT_ID`, `GCP_REGION`, and `GCP_CLOUD_RUN_SERVICE` to the Google deploy action, authenticates with `GCP_SA_KEY`, and configures the app's `SECRET_KEY` from `FLASK_SECRET_KEY`. The service account needs permission to deploy Cloud Run services and use the runtime service account; source-based deploys also require the relevant Cloud Build permissions. The service and required Google Cloud APIs should already be enabled.
+The deploy job passes `GCP_PROJECT_ID`, `GCP_REGION`, and `CLOUD_RUN_SERVICE` (or its documented fallback) to the Google deploy action, authenticates with `GCP_SA_KEY`, and configures the app's `SECRET_KEY` from `FLASK_SECRET_KEY`. Deployment stops before Cloud Run if `FLASK_SECRET_KEY` is missing, rather than passing an empty secret value. The service account needs permission to deploy Cloud Run services and use the runtime service account; source-based deploys also require the relevant Cloud Build permissions. The service and required Google Cloud APIs should already be enabled.
 
 **Cloud Run URL:** [add your deployed service URL here]
 
